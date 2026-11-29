@@ -1,168 +1,193 @@
-# Hisaab Didi
+# HisaabDidi 💚
 
-**Your work. Your money. Just talk.**
+### Your work. Your money. Just talk.
 
-Hisaab Didi is a voice-first local financial ledger for domestic workers and other workers who manage income across multiple households. A user can speak or type a supported command, review the interpreted transaction, correct it, and explicitly confirm before it is saved.
+**HisaabDidi** is a voice-first household ledger that makes tracking advances, salary payments, and balances simple. Record transactions using natural language or text, manage household accounts, and review your financial history in one place.
 
-## Implemented features
+🌐 **Live Demo:** [https://hisaab-did.netlify.app/](https://hisaab-did.netlify.app/)
 
-- English-only interface and command parser.
-- Browser Web Speech recognition and speech synthesis using `en-IN`.
-- Typed-command fallback whenever speech is unavailable.
-- Household context for limited English follow-ups.
-- Confirmation-first transaction recording, correction, cancellation, and deletion confirmation.
-- Local transaction history with household search and advance/payment filters.
-- All-time totals and separate current-calendar-month summaries.
-- Salary-based estimated remainder explanation.
-- Device-local profile editing and soft household removal that preserves financial history.
-- Month navigation for the current month and all months represented by stored transactions.
-- UTF-8 CSV export of the stored transaction ledger.
-- Accessible status, error, review, and deletion panels with targeted scrolling.
-- No backend, account, API key, paid service, analytics, or external data transfer.
+---
 
-## Supported commands
+## 📸 Screenshots
 
-Parsing is intentionally limited and English-only; follow-ups are narrower than general conversation.
+<img width="955" height="502" alt="Screenshot 2026-11-29 182631" src="https://github.com/user-attachments/assets/ce47d1bb-0307-4171-8abc-e9ba719e1a0e" />
 
-English examples:
 
-- `Reddy sir gave me ₹1,000 advance.`
-- `Reddy sir paid me ₹2,000.`
-- `How much is pending from Reddy sir?`
-- `He gave me another ₹500.` when exactly one current household is selected.
-- `Show my recent transactions.`
-- `How much have I received this month?`
-- `Show the calculation.` when a household is selected.
+<img width="959" height="497" alt="Screenshot 2026-11-29 182656" src="https://github.com/user-attachments/assets/acc5c4a0-49f5-4efe-a149-fade3b6b59da" />
 
-These are documented patterns, not universal language understanding. Unsupported, ambiguous, missing-household, and invalid-amount commands fail without changing the ledger.
+---
 
-## Calculation rule
+## 🎯 The Problem
 
-For a selected household and the user’s local calendar month:
+Tracking household advances, payments, and salary deductions manually can become confusing.
 
-`estimated remainder = configured monthly salary − current-month advances − current-month payments`
+- Transaction details may be forgotten or recorded late.
+- Repeated advances can make balances difficult to calculate.
+- Different spellings or scripts of a household member's name can create duplicate records.
+- Reviewing previous transactions and monthly totals can take time.
+- Traditional ledger interfaces can be difficult for people who prefer speaking over typing.
 
-The UI and explanation keep configured salary, advances, payments, and the estimated remainder separate. A negative remainder is reported as an overage to verify; leave, absence, and salary-deduction rules are not implemented.
+## 💡 The Solution
 
-## Monthly history
+HisaabDidi provides a simple way to maintain household financial records through voice or text.
 
-Monthly summaries use an explicit India-time (`Asia/Kolkata`) `YYYY-MM` key and only transactions in the selected month. The configured salary applies to each month. When salary is saved, a month snapshot is also kept in `hisaab-didi-salary-history`; changing the month never rewrites transactions. Older records from the pre-history schema use the current configured salary because no historical salary snapshot exists for them.
+Users can describe a transaction naturally, review the recognized words, and submit the command for processing. They can also manage household accounts, configure monthly salaries, and review transaction history and estimated balances.
 
-The profile is device-local because this repository has no authentication or backend. Removing a household archives its profile association; it does not delete transactions, salaries, or balances.
+The goal is to make everyday bookkeeping more accessible, understandable, and convenient.
 
-## Architecture and data flow
+## ✨ Key Features
 
-1. `App` presents the voice-first UI and typed fallback.
-2. `command-interpreter.ts` converts only supported English patterns into typed intents.
-3. Financial write intents populate a pending review; only explicit confirmation calls `LedgerService.addTransaction`.
-4. `LedgerService` validates compatible localStorage records, sorts the ledger newest first, and calculates household summaries.
-5. Household context is stored as a small validated preference; financial records are unchanged by UI copy.
-6. Speech recognition and synthesis use `en-IN`.
+### 🎙️ Voice-First Transaction Entry
+- Record transactions by speaking naturally.
+- Display recognized speech in the transaction interface.
+- Use text entry when voice recognition is unavailable or inconvenient.
+- Process supported natural-language commands for recording financial transactions.
 
-## Technology
+### 💰 Household Ledger
+- Track advances received and salary payments.
+- Maintain transaction history for household accounts.
+- Review recorded amounts and transaction dates.
+- View estimated balances based on configured salary and recorded transactions.
 
-- Angular `^22.2.0` / Angular CLI `^22.2.5`
-- TypeScript `~6.0.2`
-- Vitest `^5.0.0` through Angular’s unit-test builder
-- Browser Web Speech API where supported
-- Browser `localStorage`
+### 🏠 Household Management
+- Create and manage household accounts.
+- Select a current household for follow-up commands.
+- Review household identity matches.
+- Review and merge duplicate household records when appropriate.
 
-## Prerequisites and setup
+### 📊 Salary and Monthly Summary
+- Configure monthly salary amounts.
+- Review monthly advances and payments.
+- View estimated remaining balances.
+- Filter transaction records and review historical activity.
 
-Install a Node.js/npm version supported by the Angular CLI, then from the repository root:
+### 🔎 Transaction History
+- Search and filter recorded transactions.
+- Review individual transaction amounts and dates.
+- Export transaction records where supported by the application.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Angular | Frontend application |
+| TypeScript | Application logic |
+| HTML and CSS | User interface and styling |
+| Browser Web Speech API | Voice recognition in supported browsers |
+| Browser Local Storage | Local persistence of ledger data |
+| Netlify | Application deployment |
+
+## ⚙️ How It Works
+
+1. **Open HisaabDidi:** Visit the live application.
+2. **Choose voice or text:** Speak a transaction or type it into the input field.
+3. **Review the recognized text:** Check the command before processing it.
+4. **Process the transaction:** Submit the command for interpretation and handling.
+5. **Review your records:** Open the household ledger, salary settings, or transaction history to check the recorded information.
+
+## 🚀 Run Locally
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/)
+- npm, included with Node.js
+- A modern browser; microphone access requires permission for voice input
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/machagoutham/hisaab-didi.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd hisaab-didi
+```
+
+Install dependencies:
 
 ```bash
 npm install
+```
+
+Start the development server:
+
+```bash
 npm start
 ```
 
-Open `http://localhost:4200/`. No private key or backend is required.
-Docker Engine with the Compose plugin is only required for the container workflow below.
-
-## Verification commands
+If the project does not define an `npm start` script, use the Angular CLI command instead:
 
 ```bash
-npm test -- --watch=false
-npm run build
+npx ng serve
 ```
 
-There is no configured end-to-end test runner in this repository. The unit suite covers the English parser, ledger calculations, storage safety, confirmation flows, CSV escaping, and scroll-trigger behavior.
+Open the local URL displayed in your terminal, commonly `http://localhost:4200/`.
 
-## Docker Compose
-
-The production container builds the Angular app with the project npm build command, then serves only the generated static files with Nginx. Nginx falls back to `index.html` for client-side routes and exposes a health endpoint used by the Compose health check. The development server is not included in the runtime image.
-
-From the repository root:
-
-```powershell
-Copy-Item .env.example .env
-docker compose config
-docker compose up --build -d
-docker compose ps
-```
-
-Open `http://localhost:8080/`. To stop the service, run:
-
-```powershell
-docker compose down
-```
-
-The host port defaults to `8080`. Change `APP_PORT` in the local `.env` file to use another host port. Compose publishes that port to Nginx's container port 80. The container has no database, backend, or persistent volume; financial data remains in the browser's localStorage, so bringing the container down does not clear it.
-
-## Environment configuration and secrets
-
-The Angular application currently needs no environment variables, API keys, or backend secrets. `.env.example` contains only the Compose host-port setting; `.env` and other local environment files are ignored by Git and excluded from the Docker build context. These values configure Docker Compose only and are not injected into browser JavaScript. Do not place secrets in Angular environment files.
-
-## Microphone and deployment limitations
-
-Voice capture depends on browser speech-recognition support and a user-granted microphone permission; support varies by browser and device. Deployed websites generally need HTTPS (or another browser-supported secure context) for microphone access. Docker serves ordinary HTTP by default and does not provide HTTPS; terminate TLS at an HTTPS-capable reverse proxy or hosting platform when deploying publicly.
-
-Wispr Flow remains an external dictation tool. This application has no verified direct Wispr Flow integration. Docker only serves the same static application and does not improve speech-recognition latency.
-
-## Privacy and browser limitations
-
-Transactions, salaries, and selected household stay in this browser’s localStorage. Records are not sent to Hisaab Didi servers because there is no server integration. Browser speech recognition may require internet access, permission, and browser-specific support. If speech recognition or a matching synthesis voice is unavailable, the typed fallback and readable text results remain available.
-
-## Manual checklist
-
-1. Start the app and confirm the English interface and `en-IN` speech locale on a fresh storage state.
-3. Type or speak a supported transaction, review it, correct it, then confirm or cancel.
-4. Select a household and try an English follow-up and a balance/calculation question.
-5. Set a salary, switch between available months, and verify each month uses only that month's records.
-6. Edit the profile, open a household ledger, and remove a household; verify its records remain.
-7. Search/filter history, export CSV, and test delete confirmation/cancellation.
-7. Test the app with speech permission denied and with reduced motion enabled.
-
-See [ARCHITECTURE.md](./ARCHITECTURE.md), [DEMO-SCRIPT.md](./DEMO-SCRIPT.md), and [PITCH-DECK.md](./PITCH-DECK.md) for submission materials.
-
-## Household identity and aliases
-
-New records use a stable household ID stored in `hisaab-didi-households`. The displayed name remains separate from that ID, so changing the preferred display name does not create a second account. Legacy transactions without an ID remain readable and are matched through the household registry.
-
-Household matching is English-only: names are trimmed, normalized for Unicode, collapsed for repeated whitespace, and compared case-insensitively. Similar-looking names are not merged automatically. If more than one account matches, the app leaves the choice to the user.
-
-To merge existing duplicates, choose the primary and secondary accounts in the Household identity section, choose the preferred display name, select **Review merge**, and then explicitly confirm. The app validates transaction IDs, preserves valid transaction IDs and fields, reassigns the secondary household ID, combines aliases, and writes a backup at `hisaab-didi-merge-backup` before changing the records. If a write fails, the original storage values are restored. Keep that backup until the merged history has been checked.
-
-## Static deployment
-
-This is a client-side Angular application. It has no Node server, server-side rendering, backend API, external AI service, or required API key. Browser speech services may themselves require browser permission or network access, but deployment does not require credentials.
-
-The verified production command and output directory are:
+### Build
 
 ```bash
 npm run build
-# publish dist/hisaab-didi
 ```
 
-Netlify is the simplest option. Import the repository, set **Build command** to `npm run build`, set **Publish directory** to `dist/hisaab-didi`, and deploy. The checked-in `netlify.toml` contains those settings and an SPA fallback to `index.html`.
+### Tests
 
-Vercel is also supported. Import the repository, use the Angular/other static framework option if prompted, set the build command to `npm run build`, and set the output directory to `dist/hisaab-didi`. The checked-in `vercel.json` provides the SPA rewrite for direct navigation and refreshes.
+```bash
+npm test
+```
 
-Deploying this app does not synchronize localStorage. Records stay in the browser profile and device where they were entered; clearing browser data can remove them. There is no cloud backup, authentication, or shared multi-user ledger. A future cloud sync feature would require a separately designed backend and security model.
+*Note: Build and test commands depend on the scripts configured in `package.json`. If a command is unavailable, check the project's scripts and use the corresponding Angular CLI command.*
 
-## Submission limitations
+---
 
-- Speech recognition and installed synthesis voices vary by browser and device; typed commands remain available.
-- The parser supports documented English patterns only, not arbitrary conversation or code-switching.
-- Household aliases are intentionally conservative and ambiguous matches require user selection.
-- No deployment, public repository, PDF, or demo video is created by local build commands. Those require the owner's hosting/GitHub accounts and explicit upload action.
+## 🌐 Deployment
+
+HisaabDidi is deployed on Netlify.
+
+**Live application:** [https://hisaab-did.netlify.app/](https://hisaab-did.netlify.app/)
+
+The frontend can be deployed to a static hosting platform that supports Angular applications.
+
+---
+
+## ⚠️ Current Limitations
+
+- **Local data storage:** Ledger data is stored in the browser's local storage. It is not automatically synchronized across different browsers or devices.
+- **Voice recognition:** Recognition speed and accuracy depend on browser support, microphone permissions, language settings, and the browser's speech recognition service.
+- **Browser compatibility:** Voice input may not work in every browser or environment. Text entry provides an alternative.
+- **Financial accuracy:** Users should review recognized transaction details and balances before relying on them for financial decisions.
+
+## 🔮 Future Improvements
+
+Potential improvements include:
+
+- Cloud backup and secure multi-device synchronization.
+- Improved Telugu and English speech recognition.
+- More responsive live transcription and clearer voice error messages.
+- Better name matching across languages and scripts.
+- Optional downloadable reports and additional monthly analytics.
+- Progressive Web App support for improved mobile usability.
+
+*These are potential future enhancements, not claims about currently implemented functionality.*
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions, and bug reports are welcome.
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Make your changes and test them.
+4. Submit a pull request describing your changes.
+
+---
+
+<p align="center">
+  <strong>HisaabDidi — Your work. Your money. Just talk. 💚</strong>
+</p>
